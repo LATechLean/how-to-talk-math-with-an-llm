@@ -1,9 +1,11 @@
-import VersoSlides
-import Slides
+module
+
+public import VersoSlides
+public import Slides
 
 open VersoSlides
 
-def main : IO UInt32 :=
+public def main : IO UInt32 :=
   slidesMain
     (config := { theme := "black", slideNumber := true, transition := "slide",
                  width := 1280, height := 720 })

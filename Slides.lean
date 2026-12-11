@@ -1,6 +1,7 @@
 module
 
 public import VersoSlides
+public meta import Slides.Incremental
 
 open VersoSlides
 
@@ -34,7 +35,6 @@ The proof uses the same $`k` for both numbers, so it only shows that $`m + m` is
 :::notes
 Give the room a full minute before revealing the last line.
 I wrote this proof for the talk.
-If I have a real transcript from a language model that contains an error, it should replace this one.
 :::
 
 # Fluent Is Not the Same as Correct
@@ -99,25 +99,27 @@ theorem isEven_add {m n : Nat}
     (hm : IsEven m) (hn : IsEven n) :
     IsEven (m + n) := by
 -- !fragment
-  obtain ⟨a, ha⟩ := hm
+  obtain ⟨k₁, hm⟩ := hm
 -- ^ !click
 -- !fragment
-  obtain ⟨b, hb⟩ := hn
+  obtain ⟨k₂, hn⟩ := hn
 -- ^ !click
 -- !fragment
-  exists a + b
+  exists k₁ + k₂
 -- ^ !click
 -- !fragment
-  rw [ha, hb]
--- ^ !click
--- !fragment
-  omega
--- ^ !click
+  rw [hm,
+--    ^ !click
+    hn,
+--  ^ !click
+    Nat.mul_add]
+--  ^ !click
 ```
 
 :::notes
 Each advance reveals one line and then its goal.
-The two numbers get two different witnesses, `a` and `b`, because Lean will not let me reuse a name by accident.
+The two numbers get two different witnesses, `a` and `b`, 
+because Lean will not let me reuse a name by accident.
 :::
 
 # Lean Does Not Accept a Wrong Step
@@ -127,11 +129,19 @@ This is the mistake from the second slide, written in Lean.
 ```lean +error (name := sameWitness)
 theorem isEven_add_wrong {m n : Nat}
     (hm : IsEven m) (hn : IsEven n) :
-    IsEven (m + n) := by
-  obtain ⟨a, ha⟩ := hm
-  obtain ⟨b, hb⟩ := hn
-  exists 2 * a
-  rw [ha, hb]
+  IsEven (m + n) := by
+    obtain ⟨k, hm⟩ := hm
+    obtain ⟨k, hn⟩ := hn
+    -- ^ !click
+    --  !fragment
+    exists 2*k
+    -- ^ !click
+    -- !fragment
+    rw [hm, hn]
+    -- ^ !click
+    -- !fragment
+    omega
+    -- ^ !click
 ```
 
 :::notes
@@ -143,40 +153,80 @@ The goal that remains is `2 * a + 2 * b = 2 * (2 * a)`, which is false unless `a
 
 If the model writes its proof in Lean, then I do not have to trust the model.
 
+:::incremental
 1. I state the theorem in Lean.
 2. The model writes a proof.
 3. Lean checks the proof.
 4. If Lean objects, the error message goes back to the model, and it tries again.
+:::
 
 :::fragment
 The model can be wrong as often as it likes, because a wrong proof never gets through.
 :::
 
-# The Model Tries
+# A Question
 
-The sum of the first $`n` odd numbers is $`n^2`.
+Suppose I want to prove the sum of the first $`n` odd integers is $`n^2`.
+The first step is to translate the question into lean.
 
+# The Object
+I start with a function that computes the sum of the first $`n` odd integers.
+
+:::fragment
 ```lean -stretch -panel
 def sumOdd : Nat → Nat
+-- !fragment
   | 0 => 0
+-- !fragment
   | n + 1 => sumOdd n + (2 * n + 1)
 ```
+:::
 
-```lean +error (name := sumOddAttempt)
-theorem sumOdd_eq_attempt (n : Nat) :
-    sumOdd n = n ^ 2 := by
-  induction n with
-  | zero => rfl
-  | succ k ih => rw [sumOdd, ih]
+# The Statement
+
+The next step is to write a statement about the sum the model can try to verify.
+
+:::fragment
+```lean -stretch -panel -keep
+theorem sumOdd_eq (n : Nat) : sumOdd n = n^2 := sorry
 ```
+:::
+
+# The Model's First Attempt
+
+```lean +error (name := sumOddAttempt) -keep
+theorem sumOdd_eq (n : Nat) : sumOdd n = n ^ 2 := by
+-- !fragment
+  induction n with
+--            ^ !click
+-- !fragment
+  | zero => rfl
+--          ^ !click
+-- !fragment
+  | succ k ih =>
+    simp [sumOdd, 
+--        ^ !click
+  ih]
+-- ^ !click
+```
+
+:::fragment
+Lean objects: `k ^ 2 + (2 * k + 1) = (k + 1) ^ 2` is still unproved.
+:::
+
+:::fragment
+I send Lean's message back to the model.
+:::
 
 :::notes
 This attempt is an illustration that I prepared, and it is not a transcript.
-Click on `succ` to show what Lean says is left over, which is `k ^ 2 + (2 * k + 1) = (k + 1) ^ 2`.
+Click on `=>` after `succ k ih` to show Lean's own error message in the panel.
 If I want a real exchange, I can run one live in VS Code and keep this slide as the backup.
 :::
 
 # The Model Tries Again
+
+The model reads the error and replies:
 
 ```lean
 theorem sumOdd_eq (n : Nat) :
@@ -196,7 +246,8 @@ Lean accepts this proof, and I did not have to read it to know that it is correc
 # This Is Already Happening
 
 :::fragment
-On November 20, 2026, Levent Alpöge released a proof of the Riemann Hypothesis in the form of 17 million lines of Lean.
+On November 20, 2026, Levent Alpöge released a proof of the Riemann Hypothesis in the form of 
+17 million lines of Lean.
 :::
 
 :::fragment
@@ -208,40 +259,49 @@ Nobody can read 17 million lines in a day, but Lean can check them.
 :::
 
 :::notes
-Press reports say that the proof was written with the assistance of a language model (Claude), and that Alpöge has said he does not fully understand parts of it.
+Press reports say that the proof was written with the assistance of a language model (Claude), 
+and that Alpöge has said he does not fully understand parts of it.
 I should confirm this from his own note before saying it.
-If it is confirmed, it is the strongest example in the talk, because the trust comes entirely from Lean.
+If it is confirmed, it is the strongest example in the talk, 
+because the trust comes entirely from Lean.
 :::
 
 # Olympiad Problems
 
 :::fragment
-In 2024, AlphaProof, which writes its proofs in Lean, and AlphaGeometry 2 together solved four of the six problems of the International Mathematical Olympiad, which was the standard of a silver medal.
+In 2024, AlphaProof, which writes its proofs in Lean, and AlphaGeometry 2 together solved four of 
+the six problems of the International Mathematical Olympiad, which was the standard of a
+silver medal.
 :::
 
 :::fragment
-In 2025, the teams behind Aristotle and Seed-Prover each reported Lean proofs of five of the six problems.
+In 2025, the teams behind Aristotle and Seed-Prover each reported Lean proofs of five of the 
+six problems.
 :::
 
 :::notes
 The 2024 result is from Google DeepMind, with 28 of 42 points.
 The 2025 results are reported by Harmonic and by ByteDance themselves.
-ByteDance's official score during the event was 30 points, a silver, and the fifth proof came afterwards.
+ByteDance's official score during the event was 30 points, a silver, 
+and the fifth proof came afterwards.
 :::
 
 # Mathematicians Use It Too
 
 :::fragment
-In 2020, Peter Scholze asked for a machine check of one of his own theorems, and it was completed in Lean in 2022.
+In 2020, Peter Scholze asked for a machine check of one of his own theorems, 
+and it was completed in Lean in 2022.
 :::
 
 :::fragment
-In 2023, Terence Tao and his collaborators checked their proof of the polynomial Freiman-Ruzsa conjecture in Lean in about three weeks.
+In 2023, Terence Tao and his collaborators checked their proof of the polynomial Freiman-Ruzsa 
+conjecture in Lean in about three weeks.
 :::
 
 # The Library
 
-Lean's mathematical library, Mathlib, already contains much of what you will see as an undergraduate.
+Lean's mathematical library, Mathlib, already contains much of what you will see as an 
+undergraduate.
 
 ```code lean
 Nat.exists_infinite_primes (n : ℕ) :
@@ -254,7 +314,8 @@ Subgroup.card_subgroup_dvd_card (s : Subgroup α) :
 ```
 
 :::notes
-The three statements are the infinitude of primes, the irrationality of the square root of 2, and Lagrange's theorem.
+The three statements are the infinitude of primes, the irrationality of the square root of 2, 
+and Lagrange's theorem.
 :::
 
 # What Is Left for You
@@ -285,11 +346,13 @@ It has no way to know which one I intended to ask about.
 # Reading the Statement Is Your Job
 
 :::fragment
-The first ground for certifying the proof of the Riemann Hypothesis was that experts had read the formal statement and agreed that it says what it should.
+The first ground for certifying the proof of the Riemann Hypothesis was that experts had read the 
+formal statement and agreed that it says what it should.
 :::
 
 :::fragment
-A model can write the proof, and Lean can check the proof, but a person has to decide what is worth proving and state it correctly.
+A model can write the proof, and Lean can check the proof, but a person has to decide what is worth 
+proving and state it correctly.
 :::
 
 :::fragment
@@ -306,7 +369,8 @@ Open `live.lean-lang.org`, paste in the exercises, and replace each `sorry` with
 3. The square of an odd number is odd.
 4. Twice the sum $`0 + 1 + \cdots + n` is $`n(n + 1)`.
 
-The tactics from the demo are enough, namely `obtain`, `exists`, `rw`, `omega`, `induction`, and `grind`.
+The tactics from the demo are enough, namely `obtain`, `exists`, `rw`, `omega`, `induction`, and 
+`grind`.
 
 :::notes
 The exercises are in `Exercises.lean` and the solutions are in `Solutions.lean`.
@@ -317,7 +381,8 @@ Allow ten minutes and walk between the stations.
 # Where to Go from Here
 
 * The Natural Number Game runs in a browser at `adam.math.hhu.de`.
-* Math 490/587, Programming and Proving in Lean, starts from the beginning and assumes no experience with Lean.
+* Math 490/587, Programming and Proving in Lean, starts from the beginning and assumes no experience
+  with Lean.
 * I work on formalizing mathematics in Lean, and I am glad to talk with anyone who wants to try it.
 
 `bfarman@latech.edu`
