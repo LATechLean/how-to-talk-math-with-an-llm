@@ -1,0 +1,8 @@
+# Lake build output and downloaded dependencies
+/.lake
+
+# Generated slides (rebuild with `lake exe generate-slides`)
+/_slides
+
+# macOS
+.DS_Store
