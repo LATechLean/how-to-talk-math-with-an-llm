@@ -325,13 +325,36 @@ Lean accepts this proof, so we know the statement is true.
 
 # This Is Already Happening
 
+Mathematicians at companies such as Anthropic and OpenAI are working in this way now.
+
+:::incremental
+* They pose a problem to a language model, and the model searches for a proof.
+* The model writes the proof in Lean, and Lean checks it.
+* The results are new theorems in research mathematics, and many of them have been released this
+year.
+:::
+
+:::notes
+- In August 2026, Levent Alpöge and Ralph Furman of Anthropic posted a result on the zeros of the
+Riemann zeta function with the comment "Proof discovered autonomously by Claude (Anthropic);
+verified and communicated by the listed authors."
+- On October 6, 2026, OpenAI released 748 mathematical manuscripts "produced by an unnamed internal
+OpenAI model", and about 42% of the main results come with a formalization in Lean.
+- OpenAI's own description warns that "some of the unformalized results could have issues", which
+is the point of the talk, since the formalized results are the ones that can be trusted without
+reading them.
+:::
+
+# The Riemann Hypothesis
+
 :::fragment
-On November 20, 2026, Levent Alpöge released a proof of the Riemann Hypothesis in the form of 
-17 million lines of Lean.
+On November 20, 2026, Levent Alpöge released a proof of the Riemann Hypothesis, which he found
+while working with Claude, in the form of 17 million lines of Lean.
 :::
 
 :::fragment
-On the following day, the Lean FRO and the Mathlib Initiative certified that the proof is correct.
+On the following day, the Lean FRO and the Mathlib Initiative certified that both the statement
+and the proof are correct.
 :::
 
 :::fragment
@@ -339,104 +362,173 @@ Nobody can read 17 million lines in a day, but Lean can check them.
 :::
 
 :::notes
-Press reports say that the proof was written with the assistance of a language model (Claude), 
-and that Alpöge has said he does not fully understand parts of it.
-I should confirm this from his own note before saying it.
-If it is confirmed, it is the strongest example in the talk, 
-because the trust comes entirely from Lean.
+- FRO stands for Focused Research Organization.
+- Alpöge's note says that the method also gives the Generalized Riemann Hypothesis.
+- On December 12, 2026, OpenAI released a proof of the Extended Riemann Hypothesis for Dedekind
+zeta functions by a different method, with a 145-page account for human readers and a Lean
+verification that has been independently confirmed.
+- This is the strongest example in the talk, because the trust comes entirely from Lean.
 :::
 
-# Olympiad Problems
+# What Is the Riemann Hypothesis?
 
-:::fragment
-In 2024, AlphaProof, which writes its proofs in Lean, and AlphaGeometry 2 together solved four of 
-the six problems of the International Mathematical Olympiad, which was the standard of a
-silver medal.
-:::
-
-:::fragment
-In 2025, the teams behind Aristotle and Seed-Prover each reported Lean proofs of five of the 
-six problems.
-:::
-
-:::notes
-The 2024 result is from Google DeepMind, with 28 of 42 points.
-The 2025 results are reported by Harmonic and by ByteDance themselves.
-ByteDance's official score during the event was 30 points, a silver, 
-and the fifth proof came afterwards.
-:::
-
-# Mathematicians Use It Too
-
-:::fragment
-In 2020, Peter Scholze asked for a machine check of one of his own theorems, 
-and it was completed in Lean in 2022.
-:::
-
-:::fragment
-In 2023, Terence Tao and his collaborators checked their proof of the polynomial Freiman-Ruzsa 
-conjecture in Lean in about three weeks.
-:::
-
-# The Library
-
-Lean's mathematical library, Mathlib, already contains much of what you will see as an 
-undergraduate.
-
-```code lean
-Nat.exists_infinite_primes (n : ℕ) :
-    ∃ p, n ≤ p ∧ Nat.Prime p
-
-irrational_sqrt_two : Irrational √2
-
-Subgroup.card_subgroup_dvd_card (s : Subgroup α) :
-    Nat.card s ∣ Nat.card α
+```css
+.reveal ul.rh-text { font-size: 0.7em; }
+.reveal ul.rh-text li { margin-bottom: 0.6em; }
 ```
 
-:::notes
-The three statements are the infinitude of primes, the irrationality of the square root of 2, 
-and Lagrange's theorem.
+::::hstack
+:::class "rh-text"
+* For $`s > 1`, the zeta function is $`\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}`,
+so that $`\zeta(2) = \frac{\pi^2}{6}`.
+* Euler showed that $`\zeta(s) = \prod_{p} \left(1 - p^{-s}\right)^{-1}`, which is a product
+over the primes.
+* Riemann extended $`\zeta` to complex numbers $`s` and asked where it is equal to zero.
+* The Riemann Hypothesis states that, apart from the zeros at the negative even integers, every
+zero of $`\zeta` has real part $`\frac{1}{2}`.
 :::
 
-# What Is Left for You
+:::attr (style := "flex: 0 0 auto; margin: 0 0 0 1em")
+{image "zeta.svg" (height := "500px")}[The first six zeros of the zeta function on the line with real part one half]
+:::
+::::
 
-Lean checks that a proof proves the statement.
-It cannot check that the statement is the one that you meant.
+:::notes
+- The zeros matter because they control the error in the estimate for the number of primes up to a
+given size, and the error is as small as possible exactly when the hypothesis is true.
+- The picture shows the six zeros of smallest height, the first of which is at about 14.13.
+- It was already known that the other zeros lie in the strip, and the hypothesis is that they all
+lie on its centre line.
+:::
 
-```lean
-theorem no_largest :
-    ∀ n : Nat, ∃ m, n < m := by
-  intro n
-  exists n + 1
-  omega
+# The Zeta Function on the Line
 
-theorem not_a_largest :
-    ¬ ∃ m : Nat, ∀ n, n < m := by
-  intro ⟨m, h⟩
-  have := h m
-  omega
+Along the line with real part $`\frac{1}{2}`, the size of $`\zeta` falls to zero at certain
+heights, and these are the zeros.
+
+{image "zeta-line.svg" (width := "1100px")}[The size of the zeta function along the line with real part one half, touching zero at six heights below 40]
+
+:::notes
+- The curve is $`|\zeta(\frac{1}{2} + it)|` for $`t` from 0 to 40.
+- The six points where it touches zero are the six zeros in the previous picture.
+- The hypothesis is that this line is the only place in the strip where $`\zeta` is zero.
+:::
+
+# Progress on the Riemann Hypothesis over Time
+{image "rh.svg" (width := "1100px")}[The proportion of zeros proven to lie on the critical line, from 1859 to 2026]
+
+# Correct Is Not the Same as Understood
+
+:::incremental
+* Alpöge writes that he is presenting the argument "before having mastered a massive neighbourhood
+around its mathematics."
+* Andrew Sutherland, who checked the proof independently, said that "there is much work to be done
+to understand the mathematical details of the proof."
+* As of December 2026, an account of the proof that a person can read has not been published.
+:::
+
+:::notes
+- The title answers the earlier slide "Confident Is Not the Same as Correct".
+- Lean settles whether the proof is correct, and it does not tell anyone why the theorem is true.
+:::
+
+# What Is Left for Us
+
+People did three things in this story that the model and Lean did not do for them.
+
+:::incremental
+1. A person chose the problem and the direction. Alpöge had prepared for this problem since his
+student days, and he writes "I guided us to the right situation."
+2. People decided what the statement should say. The first ground for the certification is that
+the statement "has been carefully vetted by experts in Lean and number theory."
+3. People still have to understand it. Alpöge writes "I intend to do my best to understand and
+impart understanding of this argument."
+:::
+
+:::notes
+- Sutherland also said "to me this is a human triumph, and a day for celebration."
+- Within five days, Luke Sernau and colleagues at Anthropic had released a version of the proof in
+about 76,000 lines.
+:::
+
+# A Truly Marvelous Proof
+
+```lean -panel -stretch
+def FermatsLastTheorem : Prop :=
+  ∀ a b c n : Nat, 0 < a → 0 < b → 0 < c → 2 < n → a ^ n + b ^ n ≠ c ^ n
+
+-- Cuius rei demonstrationem mirabilem sane detexi.
+-- Hanc marginis exiguitas non caperet.
+axiom margin : FermatsLastTheorem
+
+theorem fermat : FermatsLastTheorem := margin
 ```
 
+:::fragment
+Lean accepts this, because an axiom is a statement that Lean is told to assume without proof.
+:::
+
+:::fragment
+However, Lean will report it when asked, and `#print axioms fermat` answers that the theorem
+depends on the axiom `margin`.
+:::
+
 :::notes
-The two statements differ only in the order of the quantifiers.
-Lean proves the first and refutes the second.
-It has no way to know which one I intended to ask about.
+- The comment is what Fermat wrote in the margin of his copy of Diophantus, which translates as
+"I have discovered a truly marvelous proof of this, which this margin is too narrow to contain."
+- The theorem was proved by Andrew Wiles in 1994.
+- The statement here is correct, and the failure is in the proof, which assumes what it claims.
+- The same check was made on the proof of the Riemann Hypothesis, and Michael Rubinstein reports
+that its theorems "depend only on Lean's three standard axioms."
 :::
 
-# Reading the Statement Is Your Job
+# Is This the Theorem I Asked For?
+
+A model returns the following about the harmonic series.
+
+```lean -panel
+def harmonic : Nat → Nat
+  | 0 => 0
+  | n + 1 => harmonic n + 1 / (n + 1)
+
+theorem harmonic_le_one (n : Nat) : harmonic n ≤ 1 := by
+  induction n with
+  | zero => decide
+  | succ k ih =>
+    cases k with
+    | zero => decide
+    | succ j => rw [harmonic, Nat.div_eq_of_lt (by omega)]; exact ih
+```
 
 :::fragment
-The first ground for certifying the proof of the Riemann Hypothesis was that experts had read the 
-formal statement and agreed that it says what it should.
+Lean accepts the proof, and yet the harmonic series diverges.
 :::
 
-:::fragment
-A model can write the proof, and Lean can check the proof, but a person has to decide what is worth 
-proving and state it correctly.
+:::notes
+- Give the room time to object before the next slide.
+- The definition says that $`H_{n+1} = H_n + \frac{1}{n+1}`, in the same pattern as `sumOdd`.
+- The proof is a correct induction, and nothing in it is a trick.
+:::
+
+# The Statement Was the Problem
+
+:::incremental
+* The function `harmonic` has type `Nat → Nat`, and so `/` is division of natural numbers, which
+rounds down.
+* As a result, $`1/1 = 1` and $`1/k = 0` for every $`k \ge 2`, and `harmonic n` is never more
+than 1.
+* Lean checked the proof, and only a person can check that the statement is the one that was wanted.
 :::
 
 :::fragment
 To talk math with an LLM, you need to be able to read and write Lean.
+:::
+
+:::notes
+- The values of `harmonic` are 0, 1, 1, 1, and so on.
+- Choosing the wrong type of number is one of the most common ways that a formal statement fails to
+say what its author meant.
+- The last line is the title of the talk.
 :::
 
 # Your Turn
