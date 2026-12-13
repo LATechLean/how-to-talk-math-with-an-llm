@@ -15,6 +15,8 @@ Blake Farman
 
 Louisiana Tech University
 
+December 16, 2026
+
 :::notes
 Start with the next slide quickly.
 The title is explained by the end of the talk, not at the beginning.
@@ -24,71 +26,129 @@ The title is explained by the end of the talk, not at the beginning.
 
 *Claim.* The sum of two even numbers is even.
 
+:::fragment 
 *Proof.* Let $`m` and $`n` be even numbers.
+:::
+:::fragment
 Then $`m = 2k` and $`n = 2k` for some integer $`k`.
+:::
+:::fragment
 Therefore $`m + n = 2k + 2k = 2(2k)`, which is twice an integer, and so $`m + n` is even.
+:::
 
 :::fragment
 The proof uses the same $`k` for both numbers, so it only shows that $`m + m` is even.
 :::
 
 :::notes
-Give the room a full minute before revealing the last line.
-I wrote this proof for the talk.
+*State:* this is a proof given by an LLM.
+*Pause:* after therefore and give the room time to think before revealing the last line.
 :::
 
-# Fluent Is Not the Same as Correct
+# Confident Is Not the Same as Correct
+
+:::incremental
+* A language model will write a proof of nearly anything that you ask for.
+* The proof will read well whether or not it is correct.
+* Checking every line by hand can be difficult.
+* So, how can we be confident the response is correct without too much work?
+:::
+
+# Proof Assistants
+
+:::incremental
+* A *proof assistant* (or *interactive theorem prover*) is a system in which a person writes
+definitions, statements, and proofs in a formal language, and a program checks mechanically that
+each proof establishes its statement.
+* The "assistant" part refers to the help it gives while the proof is being written, such as
+displaying the current goal and filling in routine steps with automation, as opposed to an
+automated prover that searches for the whole proof by itself.
+:::
+
+# Formalization
+
+:::incremental
+* The process of writing definitions, theorems, and proofs using a proof assistant is
+called *formalization*.
+* Mathematicians have been formalizing proofs for decades, and one of the first well-known
+formalizations is that of the four color theorem, which Georges Gonthier completed in the Coq 
+proof assistant in 2005.
+:::
 
 :::fragment
-A language model will write a proof of nearly anything that you ask for.
+{image "fct.svg" (width := "300px")}[A map of the United States colored with four colors]
 :::
 
-:::fragment
-The proof will read well whether or not it is correct.
+:::notes
+* The four color theorem states that every map can be colored with at most four colors so that no
+two regions sharing a border have the same color.
+* Appel and Haken proved it in 1976 with the help of a computer, and many mathematicians were
+reluctant to trust a proof that nobody could check by hand.
+* The formalization is what settled the matter, which is the same question as 
+"Who checks the proof?"
 :::
-
-:::fragment
-Checking every line by hand is slow, and it is the part that nobody wants to do.
-:::
-
-:::fragment
-*Who checks the proof?*
-:::
-
 # Lean
 
-Lean is a programming language in which a proof is a program, and the computer checks every step.
-
-```lean -stretch
-example : 2 + 2 = 4 := by decide
-```
-
-```lean +error -stretch (name := twoTwoFive)
-example : 2 + 2 = 5 := by decide
-```
-
-Lean accepts the first and refuses the second.
-Every piece of Lean in these slides was checked when the slides were built.
-
-:::notes
-Click on `decide` in the second example to show the error.
-The point is only that Lean says no.
+:::incremental
+* Lean is a proof assistant that was also designed to be a practical, general-purpose programming
+language, and the tools for writing proofs in Lean are themselves Lean programs.
+* It is open source and is developed principally by Leonardo de Moura, who released the first
+version in 2013.
+* These slides are themselves a Lean program, and as a result every piece of Lean in them was
+checked when the slides were built.
 :::
 
-# Live
-
-Let us prove the claim from the second slide, and this time let Lean check it.
-
 :::notes
-Switch to VS Code and open `Demo.lean`.
-1. Type the definition of `IsEven` and read it aloud.
-2. State `isEven_add` and stop on the goal display before typing any tactic.
-3. `obtain`, `obtain`, `exists`, `rw`, `omega`, pausing on the goal after each one.
-4. Change the witness to `2 * a` and show the unsolved goal.
-5. If there is time, do `sumOdd_eq` by induction.
+The part of Lean that has to be trusted is a small kernel, and every proof must pass through it,
+whether a person or a language model wrote the proof.
 :::
 
-# The Same Proof, One Step at a Time
+# Mathlib
+
+:::incremental
+* Mathlib is Lean's mathematical library, which is a community effort to build a single, unified
+library of formalized mathematics.
+* As of this writing, it contains about 143,000 definitions and 299,000 theorems, written by more
+than 770 contributors, and this includes much of what you will see as an undergraduate.
+:::
+
+:::fragment
+```code lean
+Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p
+
+irrational_sqrt_two : Irrational √2
+
+Subgroup.card_subgroup_dvd_card (s : Subgroup α) : Nat.card s ∣ Nat.card α
+```
+:::
+
+:::notes
+The counts are from mathlib.org at the time of writing.
+The three statements are the infinitude of primes, the irrationality of the square root of 2,
+and Lagrange's theorem.
+A proof in Lean may cite anything in Mathlib, in the same way that a proof on paper cites a textbook.
+:::
+
+# A First Formalization
+Let's start by formalizing the statement that opened this talk: the sum of two even integers is even.
+:::fragment
+```lean -stretch -panel -keep
+def IsEven (n : Nat) : Prop := ∃ k, n = 2 * k
+-- !fragment
+set_option linter.unusedVariables false
+theorem isEven_add {m n : Nat} (hm : IsEven m) (hn : IsEven n) :
+    IsEven (m + n) :=
+  sorry
+```
+:::
+
+:::notes
+*First:* We need to formalize what it means to be an even number.
+*Second:* We need to formalize the statement
+The `sorry` is a promise to supply the proof, and the live demo keeps that promise.
+:::
+
+# Writing The Proof
 
 ```lean -stretch -panel
 def IsEven (n : Nat) : Prop := ∃ k, n = 2 * k
@@ -127,8 +187,8 @@ because Lean will not let me reuse a name by accident.
 This is the mistake from the second slide, written in Lean.
 
 ```lean +error (name := sameWitness)
-theorem isEven_add_wrong {m n : Nat}
-    (hm : IsEven m) (hn : IsEven n) :
+set_option linter.unusedVariables false
+theorem isEven_add_wrong {m n : Nat} (hm : IsEven m) (hn : IsEven n) :
   IsEven (m + n) := by
     obtain ⟨k, hm⟩ := hm
     obtain ⟨k, hn⟩ := hn
@@ -141,8 +201,10 @@ theorem isEven_add_wrong {m n : Nat}
     -- ^ !click
     -- !fragment
     omega
-    -- ^ !click
 ```
+:::fragment
+Lean objects, because the goal that remains is false unless the two witnesses are equal.
+:::
 
 :::notes
 Click on the theorem name or on `by` to show the unsolved goal.
