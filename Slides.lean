@@ -564,3 +564,33 @@ Allow ten minutes and walk between the stations.
 :::fragment
 Questions?
 :::
+
+# References
+
+```css
+.reveal ol.refs { font-size: 0.42em; line-height: 1.35; }
+```
+
+:::class "refs"
+1. B. Riemann, _Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse_, Monatsberichte der Berliner Akademie, 1859.
+2. G. H. Hardy, _Sur les zéros de la fonction ζ(s) de Riemann_, C. R. Acad. Sci. Paris 158 (1914), 1012–1014.
+3. A. Selberg, _Contributions to the theory of the Riemann zeta-function_, Skr. Norske Vid. Akad. Oslo I (1942), no. 10, 1–59.
+4. N. Levinson, _More than one third of the zeros of Riemann's zeta-function are on σ = 1/2_, Advances in Math. 13 (1974), 383–436.
+5. J. B. Conrey, _More than two fifths of the zeros of the Riemann zeta function are on the critical line_, J. Reine Angew. Math. 399 (1989), 1–26.
+6. H. M. Bui, J. B. Conrey, and M. P. Young, _More than 41% of the zeros of the zeta function are on the critical line_, Acta Arith. 150 (2011), no. 1, 35–64.
+7. K. Pratt, N. Robles, A. Zaharescu, and D. Zeindler, _More than five-twelfths of the zeros of ζ are on the critical line_, Res. Math. Sci. 7 (2020), article 2.
+8. L. Alpöge and R. Furman, _More than two thirds of the zeta zeros are simple and on the critical line_, arXiv:2608.13637, August 13, 2026.
+9. L. Alpöge, untitled remark, alpo.ge/remark.pdf, November 20, 2026.
+10. Lean FRO and Mathlib Initiative, _Lean verification of the Riemann Hypothesis_, Lean community blog, November 21, 2026.
+11. A. Connes, _The Riemann Hypothesis: Past, Present and a Letter Through Time_, arXiv:2602.04022, February 3, 2026.
+12. Z. M. T. M. Anindya, _A historical introduction to the Riemann Hypothesis_, Parabola 61 (2025), no. 3, article 5.
+13. J. Howlett, Scientific American, November 20, 2026.
+14. OpenAI, mathematical manuscripts and proof artifacts, github.com/openai/math, 2026.
+:::
+
+:::notes
+The numbers 1 to 10 match the bracketed numbers on the graphic.
+The values on the graphic through 2020 and its two timelines follow references 11 and 12.
+Reference 13 is the source of the quotations from Andrew Sutherland.
+Reference 14 is the source of the quotations about OpenAI's manuscripts.
+:::
