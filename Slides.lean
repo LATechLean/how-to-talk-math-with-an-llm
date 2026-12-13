@@ -213,26 +213,33 @@ The goal that remains is `2 * a + 2 * b = 2 * (2 * a)`, which is false unless `a
 
 # Now Ask the Model for Lean
 
-If the model writes its proof in Lean, then I do not have to trust the model.
+If the model writes its proof in Lean, then we do not have to trust the model.
 
 :::incremental
-1. I state the theorem in Lean.
-2. The model writes a proof.
-3. Lean checks the proof.
-4. If Lean objects, the error message goes back to the model, and it tries again.
+1. State the question in Lean.
+2. Ask the LLM to write a proof.
+3. Use Lean to check the proof.
+4. If Lean objects, the error message goes back to the LLM, and it tries again.
 :::
 
 :::fragment
 The model can be wrong as often as it likes, because a wrong proof never gets through.
 :::
 
-# A Question
+# A Toy Example
 
-Suppose I want to prove the sum of the first $`n` odd integers is $`n^2`.
+Suppose I want help from an LLM to prove the statement $$`s(n) := ∑_{i=0}^{n-1} (2i + 1) = n^2.`
 The first step is to translate the question into lean.
 
 # The Object
-I start with a function that computes the sum of the first $`n` odd integers.
+:::fragment
+In Lean, we must distinguish *data* from *proof*.
+:::
+
+:::fragment
+As a result, before we can state that the sum of the first $`n` odd integers is $`n^2`, 
+we must define the data the statement references first.
+:::
 
 :::fragment
 ```lean -stretch -panel
@@ -244,9 +251,20 @@ def sumOdd : Nat → Nat
 ```
 :::
 
+:::notes
+- For mathematicians, data typically means definition.
+- Strictly speaking, a theorem is a statement about data together with a proof that the statement
+ is true.
+- The notation `sumOdd : Nat → Nat` tells us that `sumOdd` is a natural-number-valued function of a 
+natural number (in Lean: 0, 1, 2, 3, ...).
+- The sum is computed recursively, which is to say if we know the value, `s(n)`, then 
+`s(n+1) = s(n) + (2n+1)`.
+- Note `sumOdd 0` is the empty sum, which we have defined to be `0`.
+:::
+
 # The Statement
 
-The next step is to write a statement about the sum the model can try to verify.
+Once we have the data, we can write a statement about it.
 
 :::fragment
 ```lean -stretch -panel -keep
@@ -254,6 +272,9 @@ theorem sumOdd_eq (n : Nat) : sumOdd n = n^2 := sorry
 ```
 :::
 
+:::notes
+- The particular statement we want is that the sum of the first `n` odd integers is `n^2`.
+:::
 # The Model's First Attempt
 
 ```lean +error (name := sumOddAttempt) -keep
@@ -265,28 +286,25 @@ theorem sumOdd_eq (n : Nat) : sumOdd n = n ^ 2 := by
   | zero => rfl
 --          ^ !click
 -- !fragment
-  | succ k ih =>
-    simp [sumOdd, 
---        ^ !click
-  ih]
--- ^ !click
+  | succ k ih => simp [sumOdd, ih]
+--                               ^ !click
 ```
 
 :::fragment
-Lean objects: `k ^ 2 + (2 * k + 1) = (k + 1) ^ 2` is still unproved.
-:::
-
-:::fragment
-I send Lean's message back to the model.
+Lean objects because the goal $`k ^ 2 + (2 * k + 1) = (k + 1) ^ 2` is still unproved.
 :::
 
 :::notes
-This attempt is an illustration that I prepared, and it is not a transcript.
-Click on `=>` after `succ k ih` to show Lean's own error message in the panel.
-If I want a real exchange, I can run one live in VS Code and keep this slide as the backup.
+- The model recognizes that `sumOdd` is defined recursively, so it utilizes a proof by induction.
+- The base case is trivially true because we defined `sumOdd 0` to be `0` and `0^2 = 0`.
+The tactic `rfl` (reflexivity) provides the proofs of `0^2 = 0` and `0 = 0`.
+- The hard part is the induction step: if `sumOdd n = n^2`, then `sumodd (n+1) = (n+1)^2`.
+- This is where an LLM typically stumbles. It believes the simplifier, `simp`, can clean up the 
+goal as long as it has the definition of `sumOdd` and the induction hypothesis, `ih`.
+- Unfortunately, the simplifier can only do so much here, and leaves a goal.
 :::
 
-# The Model Tries Again
+# The Model's Second Attempt
 
 The model reads the error and replies:
 
@@ -296,13 +314,13 @@ theorem sumOdd_eq (n : Nat) :
   induction n with
   | zero => rfl
   | succ k ih =>
-    rw [sumOdd, ih]
+    simp [sumOdd, ih]
     grind
 --   ^ !click
 ```
 
 :::fragment
-Lean accepts this proof, and I did not have to read it to know that it is correct.
+Lean accepts this proof, so we know the statement is true.
 :::
 
 # This Is Already Happening
