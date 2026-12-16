@@ -336,19 +336,12 @@ Mathematicians at companies such as Anthropic and OpenAI are working in this way
 :::incremental
 * They pose a problem to a language model, and the model searches for a proof.
 * The model writes the proof in Lean, and Lean checks it.
-* The results are new theorems in research mathematics, and many of them have been released this
-year.
+* The results are new theorems in research mathematics, and there have been *a lot* this year.
 :::
 
 :::notes
-- In August 2026, Levent Alpöge and Ralph Furman of Anthropic posted a result on the zeros of the
-Riemann zeta function with the comment "Proof discovered autonomously by Claude (Anthropic);
-verified and communicated by the listed authors."
 - On October 6, 2026, OpenAI released 748 mathematical manuscripts "produced by an unnamed internal
 OpenAI model", and about 42% of the main results come with a formalization in Lean.
-- OpenAI's own description warns that "some of the unformalized results could have issues", which
-is the point of the talk, since the formalized results are the ones that can be trusted without
-reading them.
 :::
 
 # The Riemann Hypothesis
@@ -370,10 +363,6 @@ Nobody can read 17 million lines in a day, but Lean can check them.
 :::notes
 - FRO stands for Focused Research Organization.
 - Alpöge's note says that the method also gives the Generalized Riemann Hypothesis.
-- On December 12, 2026, OpenAI released a proof of the Extended Riemann Hypothesis for Dedekind
-zeta functions by a different method, with a 145-page account for human readers and a Lean
-verification that has been independently confirmed.
-- This is the strongest example in the talk, because the trust comes entirely from Lean.
 :::
 
 # What Is the Riemann Hypothesis?
@@ -385,13 +374,11 @@ verification that has been independently confirmed.
 
 ::::hstack
 :::class "rh-text"
-* For $`s > 1`, the zeta function is $`\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}`,
-so that $`\zeta(2) = \frac{\pi^2}{6}`.
-* Euler showed that $`\zeta(s) = \prod_{p} \left(1 - p^{-s}\right)^{-1}`, which is a product
-over the primes.
-* Riemann extended $`\zeta` to complex numbers $`s` and asked where it is equal to zero.
-* The Riemann Hypothesis states that, apart from the zeros at the negative even integers, every
-zero of $`\zeta` has real part $`\frac{1}{2}`.
+* For $`s > 1`, define $`\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s}`.
+* Euler showed that $`\zeta(s) = \prod_{p} \left(1 - p^{-s}\right)^{-1}`.
+* Riemann extended $`\zeta` to complex numbers.
+* The Riemann Hypothesis asserts that if $`ζ(s) = 0`, then $`s` is a negative even integer 
+or $`\mathrm{Re}(s) =\frac{1}{2}`.
 :::
 
 :::attr (style := "flex: 0 0 auto; margin: 0 0 0 1em")
@@ -400,8 +387,7 @@ zero of $`\zeta` has real part $`\frac{1}{2}`.
 ::::
 
 :::notes
-- The zeros matter because they control the error in the estimate for the number of primes up to a
-given size, and the error is as small as possible exactly when the hypothesis is true.
+- The region $`\mathrm{Re}(s) = 1/2` is called the *critical strip*.
 - The picture shows the six zeros of smallest height, the first of which is at about 14.13.
 - It was already known that the other zeros lie in the strip, and the hypothesis is that they all
 lie on its centre line.
