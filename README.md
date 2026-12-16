@@ -10,6 +10,7 @@ Every piece of Lean code on the slides is checked when the slides are built.
 
 - `Slides.lean` contains the slides and the speaker notes.
 - `Main.lean` sets the theme and the slide size, and it generates the presentation.
+- `latech.css` sets the colors and the fonts, which follow the white PowerPoint template from University Communications, and it is read each time the slides are generated.
 - `Demo.lean` contains the proofs that I type live during the talk.
 - `Exercises.lean` contains four theorems for the audience to prove.
 - `Solutions.lean` contains proofs of the exercises.

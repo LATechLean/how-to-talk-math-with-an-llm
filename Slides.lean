@@ -13,9 +13,9 @@ set_option verso.code.warnLineLength 80
 
 Blake Farman
 
-Louisiana Tech University
-
 December 16, 2026
+
+{image "latech-logo.png" (width := "380px")}[Louisiana Tech University]
 
 :::notes
 Start with the next slide quickly.

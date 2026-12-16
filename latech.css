@@ -1,0 +1,61 @@
+/* Louisiana Tech colors and layout, after the communications division's white PowerPoint template. */
+:root {
+  --latech-blue: #003087;
+  --latech-red: #CB333B;
+  --r-background-color: #ffffff;
+  --r-main-color: #1a1a1a;
+  --r-main-font: "Avenir Book", "Avenir", "Avenir Next", Verdana, Arial, sans-serif;
+  --r-heading-font: "Avenir Next", "Avenir", Verdana, Arial, sans-serif;
+  --r-heading-color: #003087;
+  --r-heading-text-transform: none;
+  --r-heading-font-weight: 600;
+  --r-link-color: #CB333B;
+  --r-link-color-hover: #A72B2A;
+  --r-selection-background-color: #003087;
+  --r-selection-color: #ffffff;
+}
+
+.reveal-viewport { background: #ffffff; }
+/* The Lean code blocks choose their light colors by reading this background. */
+.reveal { background-color: #ffffff; }
+
+.reveal h1, .reveal h2, .reveal h3 {
+  color: var(--latech-blue);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.reveal a { text-decoration: underline; }
+.reveal .progress { color: var(--latech-blue); }
+.reveal .controls { color: var(--latech-blue); }
+.reveal .slide-number { background: transparent; color: var(--latech-blue); font-size: 14px; }
+.reveal .slide-number a { color: var(--latech-blue); text-decoration: none; }
+
+/* The rule and the name of the university at the foot of each slide. */
+.reveal-viewport::before {
+  content: "";
+  position: fixed;
+  left: 3vw;
+  right: 8vw;
+  bottom: 4.6vh;
+  border-top: 1.5px solid var(--latech-blue);
+  z-index: 2;
+}
+.reveal-viewport::after {
+  content: "Louisiana Tech University";
+  position: fixed;
+  left: 3vw;
+  bottom: 1.5vh;
+  font-family: var(--r-main-font);
+  font-size: 1.9vh;
+  color: var(--latech-blue);
+  z-index: 2;
+}
+
+/* Colors for Lean code that are dark enough to read on white. */
+.reveal .slides section {
+  --verso-code-keyword-color: #8839a0;
+  --verso-code-const-color: #1a5fb4;
+  --verso-code-var-color: #1a7a6a;
+  --verso-code-comment-color: #5f6268;
+}

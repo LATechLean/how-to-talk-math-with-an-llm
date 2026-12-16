@@ -1,77 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 548" width="1160" height="548" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 560" width="1240" height="560" role="img" aria-labelledby="t d" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
 <title id="t">Progress on the Riemann Hypothesis, 1859 to 2026</title>
 <desc id="d">The proportion of zeros proven to lie on the critical line was zero until 1974, one third in 1974, two fifths in 1989, and five twelfths in 2020. In 2026 it rose to two thirds in August and to all of the zeros on November 20. Beneath the axis are landmarks in the theory from 1896 to 1974 and the number of zeros checked by computation, from 15 in 1903 to 10 trillion in 2004.</desc>
-<rect width="1160" height="548" fill="#191919"/>
-<line x1="78" x2="1112" y1="281.5" y2="281.5" stroke="#303030" stroke-width="1"/>
-<line x1="78" x2="1112" y1="199.0" y2="199.0" stroke="#303030" stroke-width="1"/>
-<line x1="78" x2="1112" y1="116.5" y2="116.5" stroke="#303030" stroke-width="1"/>
-<line x1="78" x2="1112" y1="34.0" y2="34.0" stroke="#303030" stroke-width="1"/>
-<text x="68.0" y="369.0" text-anchor="end" font-size="15"><tspan fill="#9c9c9c" font-weight="400">0%</tspan></text>
-<text x="68.0" y="286.5" text-anchor="end" font-size="15"><tspan fill="#9c9c9c" font-weight="400">25%</tspan></text>
-<text x="68.0" y="204.0" text-anchor="end" font-size="15"><tspan fill="#9c9c9c" font-weight="400">50%</tspan></text>
-<text x="68.0" y="121.5" text-anchor="end" font-size="15"><tspan fill="#9c9c9c" font-weight="400">75%</tspan></text>
-<text x="68.0" y="39.0" text-anchor="end" font-size="15"><tspan fill="#9c9c9c" font-weight="400">100%</tspan></text>
-<line x1="78" x2="1112" y1="364" y2="364" stroke="#474747" stroke-width="1"/>
-<line x1="78.0" x2="78.0" y1="364" y2="370" stroke="#474747" stroke-width="1"/>
-<text x="78.0" y="388.0" text-anchor="middle" font-size="15"><tspan fill="#9c9c9c" font-weight="400">1859</tspan></text>
-<line x1="325.9" x2="325.9" y1="364" y2="370" stroke="#474747" stroke-width="1"/>
-<text x="325.9" y="388.0" text-anchor="middle" font-size="15"><tspan fill="#9c9c9c" font-weight="400">1900</tspan></text>
-<line x1="628.3" x2="628.3" y1="364" y2="370" stroke="#474747" stroke-width="1"/>
-<text x="628.3" y="388.0" text-anchor="middle" font-size="15"><tspan fill="#9c9c9c" font-weight="400">1950</tspan></text>
-<line x1="930.6" x2="930.6" y1="364" y2="370" stroke="#474747" stroke-width="1"/>
-<text x="930.6" y="388.0" text-anchor="middle" font-size="15"><tspan fill="#9c9c9c" font-weight="400">2000</tspan></text>
-<line x1="1087.8" x2="1087.8" y1="364" y2="370" stroke="#474747" stroke-width="1"/>
-<text x="1087.8" y="388.0" text-anchor="middle" font-size="15"><tspan fill="#9c9c9c" font-weight="400">2026</tspan></text>
-<text x="78.0" y="22.0" text-anchor="start" font-size="15"><tspan fill="#9c9c9c" font-weight="400">Proportion of the zeros proven to lie on the critical line</tspan></text>
-<path d="M78.0,364.0 H773.4 V254.0 H864.1 V232.0 H997.1 V228.7 H1051.5 V226.5 H1091.6 V142.1 H1092.4 V141.7 H1093.2 V34.0" fill="none" stroke="#338ced" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="78.0" cy="364.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="410.6" cy="364.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="579.9" cy="364.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="773.4" cy="254.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="864.1" cy="232.0" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="1051.5" cy="226.5" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="1092.0" cy="141.9" r="4.5" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<circle cx="1093.2" cy="34.0" r="6" fill="#338ced" stroke="#191919" stroke-width="2"/>
-<text x="74.0" y="330.0" text-anchor="start" font-size="15"><tspan fill="#efefef" font-weight="600">1859 Riemann</tspan></text>
-<text x="74.0" y="348.0" text-anchor="start" font-size="15"><tspan fill="#9c9c9c" font-weight="400">poses the problem [1]</tspan></text>
-<text x="410.6" y="330.0" text-anchor="middle" font-size="15"><tspan fill="#efefef" font-weight="600">1914 Hardy</tspan></text>
-<text x="410.6" y="348.0" text-anchor="middle" font-size="15"><tspan fill="#9c9c9c" font-weight="400">infinitely many zeros [2]</tspan></text>
-<text x="579.9" y="330.0" text-anchor="middle" font-size="15"><tspan fill="#efefef" font-weight="600">1942 Selberg</tspan></text>
-<text x="579.9" y="348.0" text-anchor="middle" font-size="15"><tspan fill="#9c9c9c" font-weight="400">a positive proportion [3]</tspan></text>
-<text x="1003.1" y="247.7" text-anchor="start" font-size="13"><tspan fill="#9c9c9c" font-weight="400">2011 [6]</tspan></text>
-<text x="761.4" y="259.0" text-anchor="end" font-size="16"><tspan fill="#efefef" font-weight="600">1974 Levinson</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">more than 1/3 [4]</tspan></text>
-<text x="852.1" y="225.0" text-anchor="end" font-size="16"><tspan fill="#efefef" font-weight="600">1989 Conrey</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">more than 2/5 [5]</tspan></text>
-<text x="1039.5" y="190.0" text-anchor="end" font-size="16"><tspan fill="#efefef" font-weight="600">2020 Pratt, Robles, Zaharescu, and Zeindler</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">more than 5/12 [7]</tspan></text>
-<text x="1078.0" y="146.9" text-anchor="end" font-size="16"><tspan fill="#efefef" font-weight="600">August 2026 Alpöge and Furman, with Claude</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">more than 2/3 [8]</tspan></text>
-<text x="1077.2" y="60.0" text-anchor="end" font-size="19"><tspan fill="#efefef" font-weight="600">November 20, 2026</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">the Riemann Hypothesis: all of them [9, 10]</tspan></text>
-<text x="78.0" y="426.0" text-anchor="start" font-size="13"><tspan fill="#9c9c9c" font-weight="400">Landmarks along the way</tspan></text>
-<line x1="78" x2="1112" y1="436" y2="436" stroke="#303030" stroke-width="1"/>
-<circle cx="301.7" cy="436" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="305.7" y="454.0" text-anchor="end" font-size="13"><tspan fill="#efefef" font-weight="600">1896</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">the Prime Number Theorem</tspan></text>
-<circle cx="325.9" cy="436" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="321.9" y="454.0" text-anchor="start" font-size="13"><tspan fill="#efefef" font-weight="600">1900</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">Hilbert's eighth problem</tspan></text>
-<circle cx="598.0" cy="436" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="602.0" y="472.0" text-anchor="end" font-size="13"><tspan fill="#efefef" font-weight="600">1940s</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">Weil proves the analogue for curves over finite fields</tspan></text>
-<circle cx="930.6" cy="436" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="934.6" y="472.0" text-anchor="end" font-size="13"><tspan fill="#efefef" font-weight="600">2000</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">a Millennium Prize Problem, for $1 million</tspan></text>
-<circle cx="773.4" cy="436" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="769.4" y="454.0" text-anchor="start" font-size="13"><tspan fill="#efefef" font-weight="600">1974</tspan><tspan dx="6" fill="#9c9c9c" font-weight="400">Deligne proves the Weil conjectures</tspan></text>
-<text x="78.0" y="498.0" text-anchor="start" font-size="13"><tspan fill="#9c9c9c" font-weight="400">Zeros checked by computation, with every one on the line</tspan></text>
-<line x1="78" x2="1112" y1="508" y2="508" stroke="#303030" stroke-width="1"/>
-<circle cx="344.1" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="344.1" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">15</tspan></text>
-<circle cx="410.6" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="410.6" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">79</tspan></text>
-<circle cx="477.1" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="477.1" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">138</tspan></text>
-<circle cx="543.6" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="543.6" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">1,041</tspan></text>
-<circle cx="664.5" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="664.5" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">25,000</tspan></text>
-<circle cx="737.1" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="737.1" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">3.5 million</tspan></text>
-<circle cx="845.9" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="845.9" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">1.5 billion</tspan></text>
-<circle cx="954.8" cy="508" r="3.5" fill="#9c9c9c" stroke="#191919" stroke-width="2"/>
-<text x="954.8" y="526.0" text-anchor="middle" font-size="13"><tspan fill="#efefef" font-weight="600">10 trillion</tspan></text>
+<rect width="1240" height="560" fill="#ffffff"/>
+<line x1="96" x2="1200" y1="257.5" y2="257.5" stroke="#d4d4d4" stroke-width="1"/>
+<line x1="96" x2="1200" y1="185.0" y2="185.0" stroke="#d4d4d4" stroke-width="1"/>
+<line x1="96" x2="1200" y1="112.5" y2="112.5" stroke="#d4d4d4" stroke-width="1"/>
+<line x1="96" x2="1200" y1="40.0" y2="40.0" stroke="#d4d4d4" stroke-width="1"/>
+<text x="84.0" y="336.0" text-anchor="end" font-size="18"><tspan fill="#444444" font-weight="400">0%</tspan></text>
+<text x="84.0" y="263.5" text-anchor="end" font-size="18"><tspan fill="#444444" font-weight="400">25%</tspan></text>
+<text x="84.0" y="191.0" text-anchor="end" font-size="18"><tspan fill="#444444" font-weight="400">50%</tspan></text>
+<text x="84.0" y="118.5" text-anchor="end" font-size="18"><tspan fill="#444444" font-weight="400">75%</tspan></text>
+<text x="84.0" y="46.0" text-anchor="end" font-size="18"><tspan fill="#444444" font-weight="400">100%</tspan></text>
+<line x1="96" x2="1200" y1="330" y2="330" stroke="#6b6b6b" stroke-width="1.5"/>
+<line x1="96.0" x2="96.0" y1="330" y2="337" stroke="#6b6b6b" stroke-width="1.5"/>
+<text x="96.0" y="358.0" text-anchor="middle" font-size="18"><tspan fill="#444444" font-weight="400">1859</tspan></text>
+<line x1="365.6" x2="365.6" y1="330" y2="337" stroke="#6b6b6b" stroke-width="1.5"/>
+<text x="365.6" y="358.0" text-anchor="middle" font-size="18"><tspan fill="#444444" font-weight="400">1900</tspan></text>
+<line x1="694.4" x2="694.4" y1="330" y2="337" stroke="#6b6b6b" stroke-width="1.5"/>
+<text x="694.4" y="358.0" text-anchor="middle" font-size="18"><tspan fill="#444444" font-weight="400">1950</tspan></text>
+<line x1="1023.1" x2="1023.1" y1="330" y2="337" stroke="#6b6b6b" stroke-width="1.5"/>
+<text x="1023.1" y="358.0" text-anchor="middle" font-size="18"><tspan fill="#444444" font-weight="400">2000</tspan></text>
+<line x1="1194.1" x2="1194.1" y1="330" y2="337" stroke="#6b6b6b" stroke-width="1.5"/>
+<text x="1194.1" y="358.0" text-anchor="middle" font-size="18"><tspan fill="#444444" font-weight="400">2026</tspan></text>
+<text x="96.0" y="22.0" text-anchor="start" font-size="18"><tspan fill="#444444" font-weight="400">Proportion of the zeros proven to lie on the critical line</tspan></text>
+<path d="M96.0,330.0 H852.2 V233.3 H950.8 V214.0 H1095.5 V211.0 H1154.6 V209.2 H1198.2 V136.7 H1199.9 V40.0" fill="none" stroke="#003087" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="96.0" cy="330.0" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="457.6" cy="330.0" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="641.8" cy="330.0" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="852.2" cy="233.3" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="950.8" cy="214.0" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="1095.5" cy="211.0" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="1154.6" cy="209.2" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="1198.2" cy="136.7" r="6" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<circle cx="1199.9" cy="40.0" r="8" fill="#003087" stroke="#ffffff" stroke-width="2.5"/>
+<text x="92.0" y="296.0" text-anchor="start" font-size="20"><tspan fill="#111111" font-weight="700">1859 Riemann</tspan></text>
+<text x="92.0" y="318.0" text-anchor="start" font-size="18"><tspan fill="#444444" font-weight="400">poses the problem [1]</tspan></text>
+<text x="457.6" y="296.0" text-anchor="middle" font-size="20"><tspan fill="#111111" font-weight="700">1914 Hardy</tspan></text>
+<text x="457.6" y="318.0" text-anchor="middle" font-size="18"><tspan fill="#444444" font-weight="400">infinitely many zeros [2]</tspan></text>
+<text x="637.8" y="296.0" text-anchor="start" font-size="20"><tspan fill="#111111" font-weight="700">1942 Selberg</tspan></text>
+<text x="637.8" y="318.0" text-anchor="start" font-size="18"><tspan fill="#444444" font-weight="400">a positive proportion [3]</tspan></text>
+<text x="838.2" y="240.3" text-anchor="end" font-size="20"><tspan fill="#111111" font-weight="700">1974 Levinson</tspan><tspan dx="7" fill="#444444" font-weight="400">more than 1/3 [4]</tspan></text>
+<text x="936.8" y="206.0" text-anchor="end" font-size="20"><tspan fill="#111111" font-weight="700">1989 Conrey</tspan><tspan dx="7" fill="#444444" font-weight="400">more than 2/5 [5]</tspan></text>
+<text x="1095.5" y="239.0" text-anchor="middle" font-size="16"><tspan fill="#444444" font-weight="400">2011 [6]</tspan></text>
+<text x="1140.6" y="179.2" text-anchor="end" font-size="20"><tspan fill="#111111" font-weight="700">2020 Pratt, Robles, Zaharescu, and Zeindler</tspan><tspan dx="7" fill="#444444" font-weight="400">more than 5/12 [7]</tspan></text>
+<text x="1182.2" y="143.7" text-anchor="end" font-size="20"><tspan fill="#111111" font-weight="700">August 2026 Alpöge and Furman, with Claude</tspan><tspan dx="7" fill="#444444" font-weight="400">more than 2/3 [8]</tspan></text>
+<text x="1181.9" y="68.0" text-anchor="end" font-size="23"><tspan fill="#111111" font-weight="700">November 20, 2026</tspan><tspan dx="7" fill="#444444" font-weight="400">the Riemann Hypothesis: all of them [9, 10]</tspan></text>
+<text x="96.0" y="396.0" text-anchor="start" font-size="16"><tspan fill="#444444" font-weight="400">Landmarks along the way</tspan></text>
+<line x1="96" x2="1200" y1="410" y2="410" stroke="#d4d4d4" stroke-width="1"/>
+<circle cx="339.3" cy="410.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="344.3" y="432.0" text-anchor="end" font-size="17"><tspan fill="#111111" font-weight="700">1896</tspan><tspan dx="7" fill="#444444" font-weight="400">the Prime Number Theorem</tspan></text>
+<circle cx="365.6" cy="410.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="360.6" y="432.0" text-anchor="start" font-size="17"><tspan fill="#111111" font-weight="700">1900</tspan><tspan dx="7" fill="#444444" font-weight="400">Hilbert's eighth problem</tspan></text>
+<circle cx="661.5" cy="410.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="666.5" y="454.0" text-anchor="end" font-size="17"><tspan fill="#111111" font-weight="700">1940s</tspan><tspan dx="7" fill="#444444" font-weight="400">Weil proves the analogue for curves over finite fields</tspan></text>
+<circle cx="852.2" cy="410.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="847.2" y="454.0" text-anchor="start" font-size="17"><tspan fill="#111111" font-weight="700">1974</tspan><tspan dx="7" fill="#444444" font-weight="400">Deligne proves the Weil conjectures</tspan></text>
+<circle cx="1023.1" cy="410.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="1028.1" y="432.0" text-anchor="end" font-size="17"><tspan fill="#111111" font-weight="700">2000</tspan><tspan dx="7" fill="#444444" font-weight="400">a Millennium Prize Problem, for $1 million</tspan></text>
+<text x="96.0" y="491.0" text-anchor="start" font-size="16"><tspan fill="#444444" font-weight="400">Zeros checked by computation, with every one on the line</tspan></text>
+<line x1="96" x2="1200" y1="505" y2="505" stroke="#d4d4d4" stroke-width="1"/>
+<circle cx="385.3" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="385.3" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">15</tspan></text>
+<circle cx="457.6" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="457.6" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">79</tspan></text>
+<circle cx="530.0" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="530.0" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">138</tspan></text>
+<circle cx="602.3" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="602.3" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">1,041</tspan></text>
+<circle cx="733.8" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="733.8" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">25,000</tspan></text>
+<circle cx="812.7" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="812.7" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">3.5 million</tspan></text>
+<circle cx="931.1" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="931.1" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">1.5 billion</tspan></text>
+<circle cx="1049.4" cy="505.0" r="4.5" fill="#444444" stroke="#ffffff" stroke-width="2.5"/>
+<text x="1049.4" y="529.0" text-anchor="middle" font-size="17"><tspan fill="#111111" font-weight="700">10 trillion</tspan></text>
 </svg>
