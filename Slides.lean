@@ -135,89 +135,7 @@ and Lagrange's theorem.
 A proof in Lean may cite anything in Mathlib, in the same way that a proof on paper cites a textbook.
 :::
 
-# A First Formalization
-Let's start by formalizing the statement that opened this talk: the sum of two even integers is even.
-:::fragment
-```lean -stretch -panel -keep
-def IsEven (n : Nat) : Prop := ∃ k, n = 2 * k
--- !fragment
-set_option linter.unusedVariables false
-theorem isEven_add {m n : Nat} (hm : IsEven m) (hn : IsEven n) :
-    IsEven (m + n) :=
-  sorry
-```
-:::
-
-:::notes
-*First:* We need to formalize what it means to be an even number.
-*Second:* We need to formalize the statement
-The `sorry` is a promise to supply the proof, and the live demo keeps that promise.
-:::
-
-# Writing The Proof
-
-```lean -stretch -panel
-def IsEven (n : Nat) : Prop := ∃ k, n = 2 * k
-```
-
-```lean
-theorem isEven_add {m n : Nat}
-    (hm : IsEven m) (hn : IsEven n) :
-    IsEven (m + n) := by
--- !fragment
-  obtain ⟨k₁, hm⟩ := hm
--- ^ !click
--- !fragment
-  obtain ⟨k₂, hn⟩ := hn
--- ^ !click
--- !fragment
-  exists k₁ + k₂
--- ^ !click
--- !fragment
-  rw [hm,
---    ^ !click
-    hn,
---  ^ !click
-    Nat.mul_add]
---  ^ !click
-```
-
-:::notes
-Each advance reveals one line and then its goal.
-The two numbers get two different witnesses, `a` and `b`, 
-because Lean will not let me reuse a name by accident.
-:::
-
-# Lean Does Not Accept a Wrong Step
-
-This is the mistake from the second slide, written in Lean.
-
-```lean +error (name := sameWitness)
-set_option linter.unusedVariables false
-theorem isEven_add_wrong {m n : Nat} (hm : IsEven m) (hn : IsEven n) :
-  IsEven (m + n) := by
-    obtain ⟨k, hm⟩ := hm
-    obtain ⟨k, hn⟩ := hn
-    -- ^ !click
-    --  !fragment
-    exists 2*k
-    -- ^ !click
-    -- !fragment
-    rw [hm, hn]
-    -- ^ !click
-    -- !fragment
-    omega
-```
-:::fragment
-Lean objects, because the goal that remains is false unless the two witnesses are equal.
-:::
-
-:::notes
-Click on the theorem name or on `by` to show the unsolved goal.
-The goal that remains is `2 * a + 2 * b = 2 * (2 * a)`, which is false unless `a = b`.
-:::
-
-# Now Ask the Model for Lean
+# How to Talk Math to an LLM
 
 If the model writes its proof in Lean, then we do not have to trust the model.
 
@@ -228,105 +146,8 @@ If the model writes its proof in Lean, then we do not have to trust the model.
 4. If Lean objects, the error message goes back to the LLM, and it tries again.
 :::
 
-:::fragment
+:::notes
 The model can be wrong as often as it likes, because a wrong proof never gets through.
-:::
-
-# A Toy Example
-
-Suppose I want help from an LLM to prove the statement $$`s(n) := ∑_{i=0}^{n-1} (2i + 1) = n^2.`
-The first step is to translate the question into lean.
-
-# The Object
-:::fragment
-In Lean, we must distinguish *data* from *proof*.
-:::
-
-:::fragment
-As a result, before we can state that the sum of the first $`n` odd integers is $`n^2`, 
-we must define the data the statement references first.
-:::
-
-:::fragment
-```lean -stretch -panel
-def sumOdd : Nat → Nat
--- !fragment
-  | 0 => 0
--- !fragment
-  | n + 1 => sumOdd n + (2 * n + 1)
-```
-:::
-
-:::notes
-- For mathematicians, data typically means definition.
-- Strictly speaking, a theorem is a statement about data together with a proof that the statement
- is true.
-- The notation `sumOdd : Nat → Nat` tells us that `sumOdd` is a natural-number-valued function of a 
-natural number (in Lean: 0, 1, 2, 3, ...).
-- The sum is computed recursively, which is to say if we know the value, `s(n)`, then 
-`s(n+1) = s(n) + (2n+1)`.
-- Note `sumOdd 0` is the empty sum, which we have defined to be `0`.
-:::
-
-# The Statement
-
-Once we have the data, we can write a statement about it.
-
-:::fragment
-```lean -stretch -panel -keep
-theorem sumOdd_eq (n : Nat) : sumOdd n = n^2 := sorry
-```
-:::
-
-:::notes
-- The particular statement we want is that the sum of the first `n` odd integers is `n^2`.
-:::
-# The Model's First Attempt
-
-```lean +error (name := sumOddAttempt) -keep
-theorem sumOdd_eq (n : Nat) : sumOdd n = n ^ 2 := by
--- !fragment
-  induction n with
---            ^ !click
--- !fragment
-  | zero => rfl
---          ^ !click
--- !fragment
-  | succ k ih => simp [sumOdd, ih]
---                               ^ !click
-```
-
-:::fragment
-Lean objects because the goal $`k ^ 2 + (2 * k + 1) = (k + 1) ^ 2` is still unproved.
-:::
-
-:::notes
-- The model recognizes that `sumOdd` is defined recursively, so it utilizes a proof by induction.
-- The base case is trivially true because we defined `sumOdd 0` to be `0` and `0^2 = 0`.
-The tactic `rfl` (reflexivity) provides the proofs of `0^2 = 0` and `0 = 0`.
-- The hard part is the induction step: if `sumOdd n = n^2`, then `sumodd (n+1) = (n+1)^2`.
-- This is where an LLM typically stumbles. It believes the simplifier, `simp`, can clean up the 
-goal as long as it has the definition of `sumOdd` and the induction hypothesis, `ih`.
-- Unfortunately, the simplifier can only do so much here, and leaves a goal.
-:::
-
-# The Model's Second Attempt
-
-The model reads the error and replies:
-
-```lean
-theorem sumOdd_eq (n : Nat) :
-    sumOdd n = n ^ 2 := by
-  induction n with
-  | zero => rfl
-  | succ k ih =>
-    simp [sumOdd, ih]
-    grind
---   ^ !click
-```
-
-:::fragment
-Lean accepts this proof, so we know the statement is true.
 :::
 
 # This Is Already Happening
@@ -393,21 +214,87 @@ or $`\mathrm{Re}(s) =\frac{1}{2}`.
 lie on its centre line.
 :::
 
-# The Zeta Function on the Line
-
-Along the line with real part $`\frac{1}{2}`, the size of $`\zeta` falls to zero at certain
-heights, and these are the zeros.
-
-{image "zeta-line.svg" (width := "1100px")}[The size of the zeta function along the line with real part one half, touching zero at six heights below 40]
+# Progress on the Riemann Hypothesis
+{image "rh.svg" (width := "1200px")}[The proportion of zeros proven to lie on the critical line, from 1859 to 2026]
 
 :::notes
-- The curve is $`|\zeta(\frac{1}{2} + it)|` for $`t` from 0 to 40.
-- The six points where it touches zero are the six zeros in the previous picture.
-- The hypothesis is that this line is the only place in the strip where $`\zeta` is zero.
+To measure what fraction of an infinite set has some property, we look at the first few members, compute the fraction among them, and see what happens as we look at more and more.
+For example, about half of the numbers from 1 to N are even, no matter how large N is, so the even numbers make up half of the natural numbers.
+On the other hand, only about √N of the numbers from 1 to N are perfect squares, and that fraction shrinks to zero, so the squares make up none of the natural numbers even though there are infinitely many of them.
+For the zeros of ζ, we list them in order of height, and "more than 2/5 lie on the line" means that among the first however many zeros, more than 2/5 always lie on the line.
 :::
 
-# Progress on the Riemann Hypothesis over Time
-{image "rh.svg" (width := "1100px")}[The proportion of zeros proven to lie on the critical line, from 1859 to 2026]
+# A First Formalization
+Let's return to proof from the first slide.
+:::fragment
+```lean -stretch -panel -keep
+def IsEven (n : Nat) : Prop := ∃ k, n = 2 * k
+-- !fragment
+theorem isEven_add {m n : Nat} (hm : IsEven m) (hn : IsEven n) :
+    IsEven (m + n) :=
+  sorry
+```
+:::
+
+:::notes
+- In Lean, we must distinguish *data* from *proof*.
+- As a result, before we can state that the sum of two even numbers is even, we must first define
+the data the statement references.
+- For mathematicians, data typically means definition.
+- Strictly speaking, a theorem is a statement about data together with a proof that the statement
+is true.
+- The `sorry` is a promise to supply the proof.
+:::
+
+# Writing The Proof
+
+```lean -stretch -panel
+def IsEven (n : Nat) : Prop := ∃ k, n = 2 * k
+```
+
+```lean
+theorem isEven_add {m n : Nat}
+    (hm : IsEven m) (hn : IsEven n) :
+    IsEven (m + n) := by
+-- !fragment
+  obtain ⟨k₁, hm⟩ := hm
+-- ^ !click
+-- !fragment
+  obtain ⟨k₂, hn⟩ := hn
+-- ^ !click
+-- !fragment
+  exists k₁ + k₂
+-- ^ !click
+-- !fragment
+  rw [hm,
+--    ^ !click
+    hn,
+--  ^ !click
+    Nat.mul_add]
+--  ^ !click
+```
+
+# Lean Does Not Accept a Wrong Step
+
+This is the mistake from the second slide, written in Lean.
+
+```lean +error (name := sameWitness)
+theorem isEven_add_wrong {m n : Nat} (hm : IsEven m) (hn : IsEven n) :
+  IsEven (m + n) := by
+    obtain ⟨k, hm⟩ := hm
+    obtain ⟨k, hn⟩ := hn
+    exists 2*k
+    rw [hm, hn]
+    omega
+```
+:::fragment
+Lean objects, because the goal that remains is false unless the two witnesses are equal.
+:::
+
+:::notes
+Click on the theorem name or on `by` to show the unsolved goal.
+The goal that remains is `2 * a + 2 * b = 2 * (2 * a)`, which is false unless `a = b`.
+:::
 
 # Correct Is Not the Same as Understood
 
@@ -521,25 +408,6 @@ To talk math with an LLM, you need to be able to read and write Lean.
 - Choosing the wrong type of number is one of the most common ways that a formal statement fails to
 say what its author meant.
 - The last line is the title of the talk.
-:::
-
-# Your Turn
-
-Four stations, four theorems.
-Open `live.lean-lang.org`, paste in the exercises, and replace each `sorry` with a proof.
-
-1. An even number times any number is even.
-2. The sum of two odd numbers is even.
-3. The square of an odd number is odd.
-4. Twice the sum $`0 + 1 + \cdots + n` is $`n(n + 1)`.
-
-The tactics from the demo are enough, namely `obtain`, `exists`, `rw`, `omega`, `induction`, and 
-`grind`.
-
-:::notes
-The exercises are in `Exercises.lean` and the solutions are in `Solutions.lean`.
-The file needs to be somewhere the desktops can reach.
-Allow ten minutes and walk between the stations.
 :::
 
 # Where to Go from Here
