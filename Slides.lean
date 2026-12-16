@@ -17,11 +17,6 @@ December 16, 2026
 
 {image "latech-logo.png" (width := "380px")}[Louisiana Tech University]
 
-:::notes
-Start with the next slide quickly.
-The title is explained by the end of the talk, not at the beginning.
-:::
-
 # Is This Proof Correct?
 
 *Claim.* The sum of two even numbers is even.
@@ -42,6 +37,7 @@ The proof uses the same $`k` for both numbers, so it only shows that $`m + m` is
 
 :::notes
 *State:* this is a proof given by an LLM.
+
 *Pause:* after therefore and give the room time to think before revealing the last line.
 :::
 
@@ -309,15 +305,10 @@ In this story, three things fell to people rather than to the model or to Lean.
 :::
 
 :::notes
-1. Alpöge had prepared for this problem since his student days, and he writes "I guided us to the
-right situation."
-2. Alpöge writes "I intend to do my best to understand and impart understanding of this argument."
-3. The first ground for the certification is that the statement "has been carefully vetted by
-experts in Lean and number theory."
+*Segue*
 
-- Sutherland also said "to me this is a human triumph, and a day for celebration."
-- Within five days, Luke Sernau and colleagues at Anthropic had released a version of the proof in
-about 76,000 lines.
+- I want to say more about the second of these, since it is the one that Lean cannot help with at all.
+- Lean will tell us whether a proof is correct, but understanding why it works is still our job.
 :::
 
 # Correct Is Not the Same as Understood
@@ -329,11 +320,8 @@ published an account of it that a person can read.
 :::
 
 :::notes
-- The title answers the earlier slide "Confident Is Not the Same as Correct".
-- Alpöge writes that he is presenting the argument "before having mastered a massive neighbourhood
-around its mathematics."
-- Andrew Sutherland, who checked the proof independently, said that "there is much work to be done
-to understand the mathematical details of the proof."
+- I should qualify what I mean when I say that Lean tells us a proof is correct, since Lean only checks that the proof follows from what it has been allowed to assume.
+- Before we trust a proof, then, we have to check what it assumes and what it actually states, and the next two slides give an example of each.
 :::
 
 # A Truly Marvelous Proof
@@ -374,14 +362,11 @@ theorem harmonic_le_one (n : Nat) : harmonic n ≤ 1 := by
     | succ j => rw [harmonic, Nat.div_eq_of_lt (by omega)]; exact ih
 ```
 
-:::fragment
-Lean accepts the proof, and yet the harmonic series diverges.
-:::
-
 :::notes
-- Give the room time to object before the next slide.
-- The definition says that $`H_{n+1} = H_n + \frac{1}{n+1}`, in the same pattern as `sumOdd`.
+- Lean accepts the proof.
+- The definition says that `H_{n+1} = H_n + 1/(n+1)`, in the same pattern as `sumOdd`.
 - The proof is a correct induction, and nothing in it is a trick.
+- Is it valid? No! The harmonic series diverges.
 :::
 
 # The Statement Was the Problem
@@ -408,7 +393,7 @@ say what its author meant.
 # Where to Go from Here
 
 * The Natural Number Game runs in a browser at `adam.math.hhu.de`.
-* Math 490/587, Programming and Proving in Lean, starts from the beginning and assumes no experience
+* Math 4903, Programs and Proofs in Lean, starts from the beginning and assumes no experience
   with Lean.
 * I work on formalizing mathematics in Lean, and I am glad to talk with anyone who wants to try it.
 
@@ -441,11 +426,4 @@ Questions?
 12. Z. M. T. M. Anindya, _A historical introduction to the Riemann Hypothesis_, Parabola 61 (2025), no. 3, article 5.
 13. J. Howlett, Scientific American, November 20, 2026.
 14. OpenAI, mathematical manuscripts and proof artifacts, github.com/openai/math, 2026.
-:::
-
-:::notes
-The numbers 1 to 10 match the bracketed numbers on the graphic.
-The values on the graphic through 2020 and its two timelines follow references 11 and 12.
-Reference 13 is the source of the quotations from Andrew Sutherland.
-Reference 14 is the source of the quotations about OpenAI's manuscripts.
 :::
