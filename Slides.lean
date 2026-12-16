@@ -48,31 +48,33 @@ The proof uses the same $`k` for both numbers, so it only shows that $`m + m` is
 # Confident Is Not the Same as Correct
 
 :::incremental
-* A language model will write a proof of nearly anything that you ask for.
+* A language model will write a proof of nearly anything that you request.
 * The proof will read well whether or not it is correct.
 * Checking every line by hand can be difficult.
 * So, how can we be confident the response is correct without too much work?
 :::
 
-# Proof Assistants
+# Proof Assistant/Interactive Theorem Prover
 
 :::incremental
-* A *proof assistant* (or *interactive theorem prover*) is a system in which a person writes
-definitions, statements, and proofs in a formal language, and a program checks mechanically that
-each proof establishes its statement.
-* The "assistant" part refers to the help it gives while the proof is being written, such as
-displaying the current goal and filling in routine steps with automation, as opposed to an
-automated prover that searches for the whole proof by itself.
+* A program that checks proofs written in a formal language.
+* A person states a theorem and writes its proof one step at a time.
+* After each step, the proof assistant displays what remains to be proved, and it accepts the
+proof only when nothing remains.
+:::
+
+:::notes
+* The step-by-step exchange is what "interactive" refers to, and the display of what remains is
+the main way in which it "assists".
+* Most proof assistants can also fill in routine steps with automation.
 :::
 
 # Formalization
 
 :::incremental
-* The process of writing definitions, theorems, and proofs using a proof assistant is
-called *formalization*.
-* Mathematicians have been formalizing proofs for decades, and one of the first well-known
-formalizations is that of the four color theorem, which Georges Gonthier completed in the Coq 
-proof assistant in 2005.
+* The translation of mathematics from ordinary language into the formal language of a proof
+assistant.
+* One of the first well-known formalizations is the four color theorem, completed in Coq in 2005.
 :::
 
 :::fragment
@@ -84,30 +86,34 @@ proof assistant in 2005.
 two regions sharing a border have the same color.
 * Appel and Haken proved it in 1976 with the help of a computer, and many mathematicians were
 reluctant to trust a proof that nobody could check by hand.
+* Georges Gonthier completed the formalization in the Coq proof assistant in 2005, and
+mathematicians have been formalizing proofs for decades.
 * The formalization is what settled the matter, which is the same question as 
 "Who checks the proof?"
 :::
 # Lean
-
+An open-source proof assistant built on *dependent type theory*.
 :::incremental
-* Lean is a proof assistant that was also designed to be a practical, general-purpose programming
-language, and the tools for writing proofs in Lean are themselves Lean programs.
-* It is open source and is developed principally by Leonardo de Moura, who released the first
-version in 2013.
-* These slides are themselves a Lean program, and as a result every piece of Lean in them was
-checked when the slides were built.
+* Every object has a *type* that records what kind of thing it is.
+* A type may *depend* on an object.
+* Statements are types, and a *proof* of a statement is an object of that type.
+* To check a proof, Lean checks that the object has the type it claims to have, which is a 
+mechanical task.
 :::
 
 :::notes
-The part of Lean that has to be trusted is a small kernel, and every proof must pass through it,
-whether a person or a language model wrote the proof.
+1. E.g. `3 : Nat` or a real-valued function of single real variable is of type `ℝ → ℝ`.
+2. ∀ `n : Nat`, there is a type ℝⁿ of vectors of length n (type changes with `n`).
+3. Lean was also designed to be a practical, general-purpose programming language, and the tools
+for writing proofs in Lean are themselves Lean programs.
+4. These slides are themselves a Lean program, so every piece of Lean in them was checked when the
+slides were built.
 :::
 
 # Mathlib
 
 :::incremental
-* Mathlib is Lean's mathematical library, which is a community effort to build a single, unified
-library of formalized mathematics.
+* A single, unified library of formalized mathematics, built by the Lean community.
 * As of this writing, it contains about 143,000 definitions and 299,000 theorems, written by more
 than 770 contributors, and this includes much of what you will see as an undergraduate.
 :::
