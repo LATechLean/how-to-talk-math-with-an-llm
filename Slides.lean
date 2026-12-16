@@ -218,14 +218,16 @@ lie on its centre line.
 {image "rh.svg" (width := "1200px")}[The proportion of zeros proven to lie on the critical line, from 1859 to 2026]
 
 :::notes
-To measure what fraction of an infinite set has some property, we look at the first few members, compute the fraction among them, and see what happens as we look at more and more.
+- *Segue:* You might wonder what the proof of RH looks like, so I would like to show you what 
+formalization looks like on a much smaller scale.
+- To measure what fraction of an infinite set has some property, we look at the first few members, compute the fraction among them, and see what happens as we look at more and more.
 For example, about half of the numbers from 1 to N are even, no matter how large N is, so the even numbers make up half of the natural numbers.
 On the other hand, only about √N of the numbers from 1 to N are perfect squares, and that fraction shrinks to zero, so the squares make up none of the natural numbers even though there are infinitely many of them.
 For the zeros of ζ, we list them in order of height, and "more than 2/5 lie on the line" means that among the first however many zeros, more than 2/5 always lie on the line.
 :::
 
 # A First Formalization
-Let's return to proof from the first slide.
+Let's return to the proof from the first slide.
 :::fragment
 ```lean -stretch -panel -keep
 def IsEven (n : Nat) : Prop := ∃ k, n = 2 * k
@@ -296,38 +298,42 @@ Click on the theorem name or on `by` to show the unsolved goal.
 The goal that remains is `2 * a + 2 * b = 2 * (2 * a)`, which is false unless `a = b`.
 :::
 
+# What Is Left for Humans?
+
+In this story, three things fell to people rather than to the model or to Lean.
+
+:::incremental
+1. They chose the problem and the direction of attack.
+2. They still have to understand why the proof works.
+3. They decided what the statement should say.
+:::
+
+:::notes
+1. Alpöge had prepared for this problem since his student days, and he writes "I guided us to the
+right situation."
+2. Alpöge writes "I intend to do my best to understand and impart understanding of this argument."
+3. The first ground for the certification is that the statement "has been carefully vetted by
+experts in Lean and number theory."
+
+- Sutherland also said "to me this is a human triumph, and a day for celebration."
+- Within five days, Luke Sernau and colleagues at Anthropic had released a version of the proof in
+about 76,000 lines.
+:::
+
 # Correct Is Not the Same as Understood
 
 :::incremental
-* Alpöge writes that he is presenting the argument "before having mastered a massive neighbourhood
-around its mathematics."
-* Andrew Sutherland, who checked the proof independently, said that "there is much work to be done
-to understand the mathematical details of the proof."
-* As of December 2026, an account of the proof that a person can read has not been published.
+* Lean can tell us that a proof is correct, but it does not tell us why the theorem is true.
+* The proof of the Riemann Hypothesis has been checked, and yet, as of December 2026, nobody has
+published an account of it that a person can read.
 :::
 
 :::notes
 - The title answers the earlier slide "Confident Is Not the Same as Correct".
-- Lean settles whether the proof is correct, and it does not tell anyone why the theorem is true.
-:::
-
-# What Is Left for Us
-
-People did three things in this story that the model and Lean did not do for them.
-
-:::incremental
-1. A person chose the problem and the direction. Alpöge had prepared for this problem since his
-student days, and he writes "I guided us to the right situation."
-2. People decided what the statement should say. The first ground for the certification is that
-the statement "has been carefully vetted by experts in Lean and number theory."
-3. People still have to understand it. Alpöge writes "I intend to do my best to understand and
-impart understanding of this argument."
-:::
-
-:::notes
-- Sutherland also said "to me this is a human triumph, and a day for celebration."
-- Within five days, Luke Sernau and colleagues at Anthropic had released a version of the proof in
-about 76,000 lines.
+- Alpöge writes that he is presenting the argument "before having mastered a massive neighbourhood
+around its mathematics."
+- Andrew Sutherland, who checked the proof independently, said that "there is much work to be done
+to understand the mathematical details of the proof."
 :::
 
 # A Truly Marvelous Proof
@@ -343,22 +349,11 @@ axiom margin : FermatsLastTheorem
 theorem fermat : FermatsLastTheorem := margin
 ```
 
-:::fragment
-Lean accepts this, because an axiom is a statement that Lean is told to assume without proof.
-:::
-
-:::fragment
-However, Lean will report it when asked, and `#print axioms fermat` answers that the theorem
-depends on the axiom `margin`.
-:::
-
 :::notes
-- The comment is what Fermat wrote in the margin of his copy of Diophantus, which translates as
-"I have discovered a truly marvelous proof of this, which this margin is too narrow to contain."
-- The theorem was proved by Andrew Wiles in 1994.
-- The statement here is correct, and the failure is in the proof, which assumes what it claims.
-- The same check was made on the proof of the Riemann Hypothesis, and Michael Rubinstein reports
-that its theorems "depend only on Lean's three standard axioms."
+- The proof declares Fermat's Last Theorem as an axiom, which Lean assumes without proof, and then
+cites it, so Lean accepts a proof that assumes exactly what it claims.
+- *Latin*: "I have discovered a truly marvelous proof of this, which this margin is too 
+narrow to contain."
 :::
 
 # Is This the Theorem I Asked For?
