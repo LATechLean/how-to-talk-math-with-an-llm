@@ -1,6 +1,6 @@
 /-!
   Exercises.  Paste this file into https://live.lean-lang.org and replace each
-  `sorry` with a proof.  The tactics from the demo are enough:
+  `sorry` with a proof.  These tactics are enough:
   `obtain`, `exists`, `rw`, `omega`, `induction`, and `grind`.
 -/
 
