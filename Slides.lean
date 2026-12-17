@@ -291,7 +291,7 @@ Lean objects, because the goal that remains is false unless the two witnesses ar
 
 :::notes
 Click on the theorem name or on `by` to show the unsolved goal.
-The goal that remains is `2 * a + 2 * b = 2 * (2 * a)`, which is false unless `a = b`.
+The goal that remains is `2 * k✝ + 2 * k = 2 * (2 * k)`, where `k✝` is the first witness, which the second `obtain` hides, and it is false unless the two witnesses are equal.
 :::
 
 # What Is Left for Humans?
@@ -364,7 +364,7 @@ theorem harmonic_le_one (n : Nat) : harmonic n ≤ 1 := by
 
 :::notes
 - Lean accepts the proof.
-- The definition says that `H_{n+1} = H_n + 1/(n+1)`, in the same pattern as `sumOdd`.
+- The definition says that `H_{n+1} = H_n + 1/(n+1)`.
 - The proof is a correct induction, and nothing in it is a trick.
 - Is it valid? No! The harmonic series diverges.
 :::
