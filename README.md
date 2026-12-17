@@ -13,7 +13,7 @@ Every piece of Lean code on the slides is checked when the slides are built.
 - `Main.lean` sets the theme and the slide size, and it generates the presentation.
 - `latech.css` sets the colors and the fonts, which follow the white PowerPoint template from University Communications, and it is read each time the slides are generated.
 - `Demo.lean` contains the proofs that I type live during the talk.
-- `Exercises.lean` contains four theorems for the audience to prove.
+- `Exercises.lean` contains four theorems to prove, which are not part of the talk.
 - `Solutions.lean` contains proofs of the exercises.
 - `latech-logo.png`, `fct.svg`, `zeta.svg`, and `rh.svg` are the images on the slides.
 
@@ -44,7 +44,9 @@ On a slide with Lean code, clicking on a part of the code displays its type or t
 
 ## The Demo
 
-Open `Demo.lean` in VS Code with the Lean extension installed.
+Install VS Code and the Lean 4 extension, open this folder with File > Open Folder, and then open `Demo.lean`.
+The Lean extension uses the version of Lean named in `lean-toolchain`.
+The first time a file is opened, Lake downloads `verso-slides` and its dependencies, even though `Demo.lean` imports nothing, so the goal display does not appear until the download has finished.
 The file has three parts.
 
 1. A proof that the sum of two even numbers is even.
@@ -55,6 +57,7 @@ Lean reports an error on the proof in the second part, which is intended.
 
 ## The Exercises
 
-The audience works in a browser at [live.lean-lang.org](https://live.lean-lang.org), so nothing needs to be installed.
+The exercises are not part of the talk, and they are intended for anyone who wants to try writing proofs in Lean afterward.
+They can be done in a browser at [live.lean-lang.org](https://live.lean-lang.org), so nothing needs to be installed.
 Paste in the contents of `Exercises.lean` and replace each `sorry` with a proof.
 The tactics from the demo are sufficient, namely `obtain`, `exists`, `rw`, `omega`, `induction`, and `grind`.
